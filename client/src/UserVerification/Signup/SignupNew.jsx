@@ -124,7 +124,7 @@ const SignupNew = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/auth/signup", {
+      const response = await fetch("http://3.110.84.146:5000/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -134,7 +134,7 @@ const SignupNew = () => {
           password: userData.password,
         }),
       });
-
+      console.log("Send the request to backend");
       const serverResponse = await response.json();
 
       if (response.ok) {

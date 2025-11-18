@@ -1,12 +1,12 @@
 require("dotenv").config({ path: "../.env" });
 const express = require("express");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const User = require("../model/model");
 const connectDB = require("../database/connect");
 const app = express();
-const PORT = 5000;
+// const PORT = 5000;
 app.use(cors());
 app.use(express.json());
 app.post("/auth/signup", async (req, res) => {
@@ -84,7 +84,7 @@ const startServerndDB = async () => {
     console.log("Successful Coonection to DB");
   }
   try {
-    app.listen(PORT, () => {
+    app.listen(process.env.PORT, () => {
       console.log("The port is Succesfully lauched at 5000");
     });
   } catch (error) {

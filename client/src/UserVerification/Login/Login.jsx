@@ -65,11 +65,12 @@ const Login = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/auth/signin", {
+      const response = await fetch("http://3.110.84.146:5000/auth/signin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(credentials),
       });
+      console.log("Send the request to backend");
 
       const serverResponse = await response.json();
 
